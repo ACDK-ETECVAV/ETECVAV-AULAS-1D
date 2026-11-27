@@ -128,3 +128,5 @@
 ## 📌 Lembretes
 
 **Teoria**: Aparentemente a cada bimestre aumenta 6 atividades. Então, o 4-Bimestre terá 22 atividades
+
+**PA**: Fazer relatório de vendas, quem compra, etc.
