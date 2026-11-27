@@ -13,6 +13,12 @@
 # e suas funcionalidades foram executadas e testadas.
 #
 # ==============================================
+#               Membros do Trabalho
+# ==============================================
+#   Calebe Barros Ramalho Da Silva
+#   Daniel Teixeira Vitoriano
+#   Kelven Chetz Man Gallippi
+#   Pietro Mariano Policarpo
 '''
 
 import json
