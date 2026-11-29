@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vetor Tático - Guri | Games</title>
+    <!-- DECLARACAO DE IA (CSS): Folha de estilos GURI-Css/style.css gerada com auxilio de Inteligencia Artificial -->
+    <link rel="stylesheet" href="GURI-Css/style.css">
+</head>
+<body>
+    <header>
+        <div class="topo">
+            <!-- DECLARACAO DE IA (IMAGEM): Logotipo gerado originalmente com auxilio de Inteligencia Artificial (livre de direitos autorais) -->
+            <a href="index.html" class="logo-area">
+                <img src="GURI-Imagens/logo-guri.png" alt="Logo Guri | Games">
+            </a>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Início</a></li>
+                    <li><a href="loja.html" class="ativo">Loja</a></li>
+                    <li><a href="referencias.html">Referências</a></li>
+                    <li><a href="sobre.html">Sobre Nós</a></li>
+                    <li>
+                        <button class="btn-carrinho-topo" type="button" onclick="abrirCarrinho()">
+                            Carrinho (<span id="contadorCarrinho">0</span>)
+                        </button>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="bloco">
+            <span class="categoria">FPS</span>
+            <h1>Vetor Tático</h1>
+            <div class="jogo-detalhe-topo" style="margin-top: 16px;">
+                <div class="jogo-capa-grande">
+                    <!-- DECLARACAO DE IA (IMAGEM): Capa do jogo gerada originalmente por Inteligencia Artificial (sem direitos autorais) -->
+                    <img src="GURI-Imagens/jogo-3.png" alt="Capa Vetor Tático">
+                </div>
+                <div class="box-compra-jogo">
+                    <h3>Adquirir Vetor Tático</h3>
+                    <p style="font-size: 14px; color: #acb2b8;">Disponível no catálogo original da Guri | Games.</p>
+                    <div class="preco-destaque">Gratuito</div>
+                    <button type="button" class="botao" style="width: 100%; margin-top: 0;" onclick="adicionarAoCarrinho('Vetor Tático', 'Gratuito')">Adicionar ao Carrinho</button>
+                    <a href="loja.html" class="botao-secundario" style="width: 100%; text-align: center; margin-top: 10px;">Voltar para a Loja</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="bloco">
+            <h2>Sobre o Jogo</h2>
+            <p>Enfrente partidas em primeira pessoa que recompensam comunicação, posicionamento tático e controle de áreas. Escolha funções de suporte, reconhecimento ou linha de frente em mapas projetados para duelos equilibrados.</p>
+            <h3>Destaques e Mecânicas</h3>
+            <ul class="lista-simples">
+                <li>Arenas competitivas focadas em objetivos e trabalho em equipe</li>
+                <li>Equipamentos com recuo previsível e leitura clara de mapa</li>
+                <li>Modo treino de mira e partidas personalizadas com amigos</li>
+            </ul>
+        </section>
+
+        <section class="bloco">
+            <h3>Requisitos Recomendados</h3>
+            <p style="margin-bottom: 0;">Windows 10/11 (64 bits), Processador Quad-Core 3.0 GHz, 8 GB RAM, GPU 2 GB VRAM, 8 GB de espaço livre.</p>
+        </section>
+    </main>
+
+    <footer>
+        <p>Guri | Games &copy; 2026 - Projeto acadêmico desenvolvido para a disciplina de Interface Web.</p>
+        <p>Todas as imagens e títulos apresentados são originais e livres de direitos autorais.</p>
+    </footer>
+    <div id="carrinhoBackdrop" class="carrinho-backdrop" onclick="if(event.target === this) fecharCarrinho();">
+        <aside class="carrinho-painel" aria-label="Carrinho de compras">
+            <div>
+                <div class="carrinho-topo">
+                    <h3>Seu Carrinho</h3>
+                    <button class="btn-fechar-carrinho" type="button" onclick="fecharCarrinho()">X</button>
+                </div>
+                <div id="listaCarrinho" class="carrinho-lista"></div>
+            </div>
+            <div class="carrinho-rodape">
+                <div class="carrinho-total">
+                    <span>Total:</span>
+                    <span id="totalCarrinho">R$ 0,00</span>
+                </div>
+                <button class="botao" style="width: 100%; margin-top: 0;" type="button" onclick="finalizarSimulacao()">Finalizar Compra (Simulação)</button>
+                <div id="avisoCarrinho" class="aviso-carrinho"></div>
+            </div>
+        </aside>
+    </div>
+<script>
+const CHAVE_CARRINHO = "guriGamesCarrinho";
+
+function lerCarrinho() {
+    try {
+        return JSON.parse(localStorage.getItem(CHAVE_CARRINHO)) || [];
+    } catch (e) {
+        return [];
+    }
+}
+
+function salvarCarrinho(itens) {
+    localStorage.setItem(CHAVE_CARRINHO, JSON.stringify(itens));
+    atualizarInterfaceCarrinho();
+}
+
+function adicionarAoCarrinho(titulo, precoTexto) {
+    const itens = lerCarrinho();
+    const existente = itens.find(item => item.titulo === titulo);
+    if (!existente) {
+        itens.push({ titulo: titulo, precoTexto: precoTexto });
+    }
+    salvarCarrinho(itens);
+    abrirCarrinho();
+}
+
+function removerDoCarrinho(index) {
+    const itens = lerCarrinho();
+    itens.splice(index, 1);
+    salvarCarrinho(itens);
+}
+
+function finalizarSimulacao() {
+    const itens = lerCarrinho();
+    const msg = document.getElementById("avisoCarrinho");
+    if (itens.length === 0) {
+        msg.textContent = "Seu carrinho está vazio.";
+        return;
+    }
+    msg.textContent = "Pedido registrado na simulação da loja Guri | Games!";
+    localStorage.removeItem(CHAVE_CARRINHO);
+    renderizarListaCarrinho([]);
+    atualizarContadorTopo([]);
+}
+
+function abrirCarrinho() {
+    document.getElementById("carrinhoBackdrop").classList.add("aberto");
+}
+
+function fecharCarrinho() {
+    document.getElementById("carrinhoBackdrop").classList.remove("aberto");
+    document.getElementById("avisoCarrinho").textContent = "";
+}
+
+function parsePreco(precoTexto) {
+    if (!precoTexto || precoTexto.toLowerCase().includes("gratuito")) return 0;
+    const limpo = precoTexto.replace("R$", "").replace(/\s/g, "").replace(",", ".");
+    const valor = parseFloat(limpo);
+    return isNaN(valor) ? 0 : valor;
+}
+
+function atualizarContadorTopo(itens) {
+    const badge = document.getElementById("contadorCarrinho");
+    if (badge) badge.textContent = itens.length;
+}
+
+function renderizarListaCarrinho(itens) {
+    const lista = document.getElementById("listaCarrinho");
+    const totalEl = document.getElementById("totalCarrinho");
+    if (!lista || !totalEl) return;
+
+    if (itens.length === 0) {
+        lista.innerHTML = "<p style='color:#acb2b8; font-size:14px;'>Nenhum jogo adicionado ao carrinho ainda.</p>";
+        totalEl.textContent = "R$ 0,00";
+        return;
+    }
+
+    let soma = 0;
+    lista.innerHTML = itens.map((item, idx) => {
+        soma += parsePreco(item.precoTexto);
+        return `
+            <div class="item-carrinho">
+                <div>
+                    <strong>${item.titulo}</strong>
+                    <small>${item.precoTexto}</small>
+                </div>
+                <button class="btn-remover" type="button" onclick="removerDoCarrinho(${idx})">Remover</button>
+            </div>
+        `;
+    }).join("");
+
+    totalEl.textContent = "R$ " + soma.toFixed(2).replace(".", ",");
+}
+
+function atualizarInterfaceCarrinho() {
+    const itens = lerCarrinho();
+    atualizarContadorTopo(itens);
+    renderizarListaCarrinho(itens);
+}
+
+document.addEventListener("DOMContentLoaded", atualizarInterfaceCarrinho);
+</script>
+</body>
+</html>
